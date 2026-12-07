@@ -48,8 +48,8 @@ python3 app.py
 ## Example output
 
 ```
-Verdict: SUSPICIOUS  (confidence 92%)
-Combined score: 0.92  |  Rule score: 75/100  |  ML P(smishing): 0.99
+Verdict: SUSPICIOUS  (confidence 89%)
+Combined score: 0.89  |  Rule score: 75/100  |  ML P(smishing): 0.99
 Method: rules + ML
 Reasons:
   - Prize/lottery claim (matched: mubarak ho, inaam, jeet gaye)
@@ -57,6 +57,30 @@ Reasons:
   - Money amount + link in same message
   - ML model P(smishing) = 0.99
 ```
+
+A plain legit message with no link, prize claim or OTP request scores low
+on both layers, for example:
+
+```
+Verdict: SAFE  (confidence 97%)
+Combined score: 0.03  |  Rule score: 5/100  |  ML P(smishing): 0.02
+Method: rules + ML
+Reasons:
+  - No suspicious keywords, links or OTP request found
+  - ML model P(smishing) = 0.02
+```
+
+## Reading the verdict
+
+- **SUSPICIOUS (combined score 0.50 or above):** treat the message as a
+  likely scam. Do not click its links, and never share an OTP, PIN,
+  password or bank details.
+- **SAFE (below 0.50):** no suspicious signals were found — but this is
+  not a guarantee. See "Honest limits" below. When in doubt, verify
+  through the bank or service's official app or helpline, not through
+  any number or link in the message.
+- The combined score is `0.6 × ML probability + 0.4 × rule score`, so a
+  message can be flagged by either layer on its own.
 
 ## Honest limits — please read
 
